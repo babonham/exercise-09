@@ -1,0 +1,78 @@
+---
+title: "exercise-09"
+format: html
+editor: visual
+---
+
+Step 1: Load data
+```{r}
+library(tidyverse)
+library(broom)
+library(cowplot)
+library(mosaic)
+library(ggplot2)
+f<- "https://raw.githubusercontent.com/difiore/ada-datasets/refs/heads/main/KamilarAndCooperData.csv"
+d<- read_csv(f, col_names = TRUE)
+
+```
+
+Step 2: plot lifespan (scored as MaxLongevity_m in the dataset) versus female body mass (scored as Body_mass_female_mean). Is the relationship linear? If not, how might you transform one or both variable to more closely approximate a linear relationship?
+
+```{r}
+p1<- ggplot(data = d, 
+            aes(x = Body_mass_female_mean,
+                        y = MaxLongevity_m)) +
+  geom_point() 
+p2<- #transformation
+p3<- #transformation
+  
+#plot p1,p2,p3 to compare
+plot_grid(p1,p2,p3, nrow = 1)
+```
+
+Step 3: Run linear models of:
+lifespan ~ female body mass
+lifespan ~ log(female body mass)
+log(lifespan) ~ log(female body mass)
+```{r}
+
+
+
+
+
+
+```
+
+Step 4: Generate residuals for all three linear models, plot them by hand in relation to the corresponding explanatory variable, and make histograms of the residuals. Do they appear to be normally distributed?
+```{r}
+
+```
+
+Step 5:Generate Q-Q plots for all three linear models. Based on visual inspection of these plots, do the residual appear to deviate from being normally distributed?
+```{r}
+
+
+
+
+
+```
+
+Step 6: Run the plot() command for all three models and visually inspect the resultant plots. What do the plots suggest about whether the assumptions for regression are met for any of these models?
+```{r}
+car::qqPlot(m1$residuals)
+car::qqPlot(m2$residuals)
+car::qqPlot(m3$residuals)
+
+p1<- ggpubr::ggqqplot(m1$residuals)
+p2<- ggpubr::ggqqplot(m2$residuals)
+p3<- ggpubr::ggqqplot(m3$residuals)
+
+plot_grid(p1,p2,p3, nrow = 1)
+```
+
+Step 7: Run Shapiro-Wilks tests (e.g., using the function shapiro.test() on the residuals for all three models. What do the results of these test suggest about the whether your data meet the assumptions for using simple linear regression?
+```{r}
+shapiro.test(m1$residuals)
+shapiro.test(m2$residuals)
+shapiro.test(m3$residuals)
+```
